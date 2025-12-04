@@ -1,21 +1,13 @@
-version: '3.8'
-
 services:
   app:
-    image: php:8.1-apache   # ← ganti jika image kamu punya nama custom
+    build: .
     container_name: todo-app
     volumes:
       - ./:/var/www/html
     ports:
       - "8000:80"
-    networks:
-      - laravel
-    # Apache DocumentRoot default /var/www/html/public
-    # Jika image kamu belum set, kita override di bawah:
     command: >
-      bash -c "sed -i 's#/var/www/html#/var/www/html/public#g' /etc/apache2/sites-available/000-default.conf
-      && apache2-foreground"
-
-networks:
-  laravel:
-    driver: bridge
+      bash -c "
+        chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache;
+        apache2-foreground
+      "

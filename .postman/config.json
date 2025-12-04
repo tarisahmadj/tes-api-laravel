@@ -1,0 +1,14 @@
+{
+  "workspace": {
+    "id": "ab73b337-9021-4200-8514-34902e230e74"
+  },
+  "entities": {
+    "collections": [
+      "../postman/collections/api-test.postman_collection.json"
+    ],
+    "environments": [],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "info": {
+    "_postman_id": "b293fe5f-ae07-4f4e-940b-0496ea4be344",
+    "name": "api-test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26354201"
+  },
+  "item": [
+    {
+      "name": "create todo",
+      "id": "0ca4875b-8cbb-4dbc-8139-697294c427f6",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"assignee\":\"jhoe\",\n    \"title\": \"Belajar apache\",\n    \"due_date\": \"2026-1-29\",\n    \"priority\": \"low\",\n    \"time_tracked\":\"1\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/todos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "todos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "generate excel",
+      "id": "4da8b16e-5ba5-4b02-ac1e-726398a90145",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/todos/export?title=Test&assignee=John,Doe&start=2025-12-01&end=2025-12-31&min=0&max=100&status=pending,in_progress&priority=high,low",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "todos",
+            "export"
+          ],
+          "query": [
+            {
+              "key": "title",
+              "value": "Test",
+              "description": "Partial match pada title"
+            },
+            {
+              "key": "assignee",
+              "value": "John,Doe",
+              "description": "Bisa lebih dari satu, pisahkan dengan koma"
+            },
+            {
+              "key": "start",
+              "value": "2025-12-01",
+              "description": "Tanggal mulai due_date"
+            },
+            {
+              "key": "end",
+              "value": "2025-12-31",
+              "description": "Tanggal akhir due_date"
+            },
+            {
+              "key": "min",
+              "value": "0",
+              "description": "Minimum time_tracked"
+            },
+            {
+              "key": "max",
+              "value": "100",
+              "description": "Maximum time_tracked"
+            },
+            {
+              "key": "status",
+              "value": "pending,in_progress",
+              "description": "Beberapa status, pisahkan dengan koma"
+            },
+            {
+              "key": "priority",
+              "value": "high,low",
+              "description": "Beberapa priority, pisahkan dengan koma"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "chart",
+      "id": "fc454de3-869c-4737-98c2-ccf6bae454ea",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status_summary\": {\n        \"pending\": 5,\n        \"open\": 3,\n        \"in_progress\": 7,\n        \"completed\": 10\n    }\n}\n"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/chart?type=assignee",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "chart"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "status",
+              "disabled": true
+            },
+            {
+              "key": "type",
+              "value": "priority",
+              "disabled": true
+            },
+            {
+              "key": "type",
+              "value": "assignee"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
