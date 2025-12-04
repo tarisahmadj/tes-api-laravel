@@ -112,19 +112,9 @@ Karena tidak ada auth / login, cukup panggil endpoint secara langsung:
 ```
 GET http://localhost:8000/api/<endpoint>
 ```
-
-Jika masih terjadi **404**, kemungkinan besar:
-
-* Route belum dibuat atau salah prefix
-* Project berjalan di port berbeda
-* Container belum sepenuhnya up
-
 ---
 
 ## 📸 API Result Screenshots
-
-Anda dapat menambahkan hasil screenshot sukses dari setiap endpoint API.
-
 ### 📁 Lokasi Penyimpanan Screenshot
 
 ```markdown
